@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation class is closed under taking patterns, that is, taking subsequences and replacing their entries by their relative ranks.",
+      "id": "pattern-closed-classes",
+      "lean_fragment": "def VatterDerangementRatio.Contains {k n : ℕ}\n    (σ : Equiv.Perm (Fin k)) (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ f : Fin k ↪o Fin n, ∀ i j, σ i < σ j ↔ π (f i) < π (f j)\n\n/-- A family of length slices closed under taking patterns. -/\nstructure VatterDerangementRatio.PermClass where\n  mem : (n : ℕ) → Set (Equiv.Perm (Fin n))\n  downset : ∀ k n σ π, π ∈ mem n → VatterDerangementRatio.Contains σ π → σ ∈ mem k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A derangement has no fixed points.",
+      "id": "derangements",
+      "lean_fragment": "def VatterDerangementRatio.IsDerangement {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  π ∈ derangements (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a permutation class $C$, let $C_n$ be its set of permutations of length $n$ and $C_n^\\circ$ the subset of derangements. Does the ratio\n$$r_C(n)=\\frac{|C_n^\\circ|}{|C_n|}$$",
+      "id": "length-slice-ratio",
+      "lean_fragment": "noncomputable def VatterDerangementRatio.ratio (C : VatterDerangementRatio.PermClass)\n    (n : ℕ) : ℝ :=\n  (Fintype.card {π : C.mem n // VatterDerangementRatio.IsDerangement π.val} : ℝ) /\n    Fintype.card (C.mem n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quotient is taken in $\\mathbb R$. The Lean target uses the convention $r_C(n)=0$ when $C_n$ is empty. Every infinite class has a member at each length. Under this convention the ratio sequence of a finite class is eventually zero.",
+      "id": "empty-slice-convention",
+      "lean_fragment": "    (n : ℕ) : ℝ :=\n  (Fintype.card {π : C.mem n // VatterDerangementRatio.IsDerangement π.val} : ℝ) /\n    Fintype.card (C.mem n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$r_C(n)=\\frac{|C_n^\\circ|}{|C_n|}$$\nconverge as $n\\to\\infty$ for every permutation class $C$?",
+      "id": "universal-convergence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ C : VatterDerangementRatio.PermClass, ∃ L : ℝ,\n    Tendsto (VatterDerangementRatio.ratio C) atTop (nhds L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ebf9419a1a4d7a87dc705899a8e25458a6ad38fa",
+  "reading": {
+    "en": {
+      "contribution": "The formal target defines pattern closure, counts derangements within each length slice, and asks for a real limit for each class. It assigns zero to empty slices, so finite classes have eventually zero ratios and the ordinary quotient applies at every length for infinite classes.",
+      "credit": "Vincent Vatter posed the universal convergence question in version two and gave the decreasing permutation class counterexample in version four. The fixed Trureturing declaration formalizes the parity oscillation used in the Lean disproof.",
+      "motivation": "Vatter asks whether the share of fixed-point-free permutations of a given length settles to a real limit in every permutation class as the length increases. The question includes classes whose length slices have bounded size.",
+      "statement": "For a permutation class $C$, let $C_n$ be its set of permutations of length $n$ and $C_n^\\circ$ the subset of derangements. Does the ratio\n$$r_C(n)=\\frac{|C_n^\\circ|}{|C_n|}$$\nconverge as $n\\to\\infty$ for every permutation class $C$?",
+      "title": "Vatter’s question on convergence of derangement proportions"
+    },
+    "zh": {
+      "contribution": "形式化目标定义置换类的模式封闭性，按长度统计错排占比，并对每个类要求存在一个实数极限。空层的比例约定为零，因此有限类最终恒为零，无限类在每个长度都采用通常的商。",
+      "credit": "Vincent Vatter 在第二版提出全称收敛问题，并在第四版给出递减置换类反例。固定的 Trureturing 声明形式化了奇偶长度的比例振荡，供 Lean 否证引用。",
+      "motivation": "Vatter 问每个置换类中，固定长度的置换没有不动点的比例是否随着长度增大而趋于某个实数极限。问题允许各长度层的大小有界。",
+      "statement": "设 $C$ 为置换类，$C_n$ 为其中长度为 $n$ 的置换所成的集合，$C_n^\\circ$ 为其中的错排所成的子集。对每个置换类 $C$，比例\n$$r_C(n)=\\frac{|C_n^\\circ|}{|C_n|}$$\n是否都在 $n\\to\\infty$ 时收敛？",
+      "title": "Vatter 关于置换类错排比例是否收敛的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190232-0A64-VatterDerangementRatioConvergence",
+  "review_scope": {
+    "boundary_cases": "The empty set of permutations has zero ratio at every length. A nonempty class includes the empty permutation under the Lean convention and has ratio one at length zero. Finite classes have eventual zero ratios, and the single initial index does not affect convergence.",
+    "correspondence": {
+      "conclusion": "For each permutation class the affirmative proposition asserts the existence of a real limit of the derangement proportion along the natural lengths tending to infinity.",
+      "correspondence": "The ratio counts the fixed-point-free members of the length slice and divides by the size of that slice in the real numbers. Downward closure makes every slice of an infinite class nonempty, while the zero convention gives every finite class an eventual zero sequence.",
+      "definitions": "A permutation class is a downset under pattern containment. A pattern is obtained by selecting increasing positions and retaining the relative order of their values. A derangement is a permutation with no fixed point.",
+      "hypotheses": "The source quantifies over all permutation classes, so the only structural requirement is pattern closure. The ordinary quotient uses a nonempty length slice. The supplied totalization assigns zero to empty slices.",
+      "reviewer": "site-review-dEfmHp3vF02veobzcHkAIXZjFUVDSxHSZe37AvbkGyE",
+      "scope": "The frozen target is the affirmative universal question in version two. The preceding paragraph in version four gives its refutation, and the ensuing version four question asks for a classification of the infinite classes with convergence.",
+      "source_statement": "The source is Vincent Vatter's question in Section Four on page sixteen of arXiv version two. It asks whether the proportion of derangements in the length slice converges for every permutation class."
+    },
+    "dependencies": "The target uses Mathlib's derangements predicate, finite subtype cardinality, real division and real filter convergence. The registered Trureturing disproof is separate evidence for the negative direction.",
+    "domains": "Natural numbers index all finite lengths. Each slice consists of permutations of a finite linearly ordered set of the given length. Cardinalities are interpreted in the real numbers for division and limits.",
+    "nonvacuity": "The decreasing permutation class has one reversal in each slice, so it is infinite and gives strictly positive denominators even though its slice sizes are bounded.",
+    "preparer": "site-publication-ebf9419a1a4d7a87dc705899a8e25458a6ad38fa",
+    "reviewer": "site-review-dEfmHp3vF02veobzcHkAIXZjFUVDSxHSZe37AvbkGyE",
+    "source_sha256": "c1d2aa73178203103905db543c06949e80dfba115ca9edd9610642dda764f574",
+    "target_digest": "53d1198af018d41d58fb7c66a4a827644850af7e42a3d8ec8454a8f5450af30c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vincent Vatter"
+    ],
+    "locator": "arXiv version two, Section Four, Question Four point Three, page sixteen.",
+    "path": "README.md",
+    "prior_credit": "Vincent Vatter posed the universal convergence question in version two and gave the decreasing-class counterexample in the paragraph preceding Question Four point Three of version four.",
+    "revision": "ebf9419a1a4d7a87dc705899a8e25458a6ad38fa",
+    "sha256": "c1d2aa73178203103905db543c06949e80dfba115ca9edd9610642dda764f574"
+  },
+  "source_digest": "c1d2aa73178203103905db543c06949e80dfba115ca9edd9610642dda764f574",
+  "sources": {
+    "README.md": {
+      "sha256": "c1d2aa73178203103905db543c06949e80dfba115ca9edd9610642dda764f574"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Derangements.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\n\nopen scoped Classical\nopen Filter Topology\n\n/-- An increasing choice of positions that preserves relative order. -/\ndef VatterDerangementRatio.Contains {k n : ℕ}\n    (σ : Equiv.Perm (Fin k)) (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ f : Fin k ↪o Fin n, ∀ i j, σ i < σ j ↔ π (f i) < π (f j)\n\n/-- A family of length slices closed under taking patterns. -/\nstructure VatterDerangementRatio.PermClass where\n  mem : (n : ℕ) → Set (Equiv.Perm (Fin n))\n  downset : ∀ k n σ π, π ∈ mem n → VatterDerangementRatio.Contains σ π → σ ∈ mem k\n\n/-- A derangement is a permutation with no fixed points. -/\ndef VatterDerangementRatio.IsDerangement {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  π ∈ derangements (Fin n)\n\n/-- The real ratio of derangements to all members of a slice, with zero for an empty slice. -/\nnoncomputable def VatterDerangementRatio.ratio (C : VatterDerangementRatio.PermClass)\n    (n : ℕ) : ℝ :=\n  (Fintype.card {π : C.mem n // VatterDerangementRatio.IsDerangement π.val} : ℝ) /\n    Fintype.card (C.mem n)\n\n/-- The affirmative proposition in Vatter's arXiv version two, Question Four point Three. -/\ndef wishpool_target_prop : Prop :=\n  ∀ C : VatterDerangementRatio.PermClass, ∃ L : ℝ,\n    Tendsto (VatterDerangementRatio.ratio C) atTop (nhds L)\n",
+    "state": "preparing",
+    "target_digest": "53d1198af018d41d58fb7c66a4a827644850af7e42a3d8ec8454a8f5450af30c"
+  },
+  "target_id": "proposition"
+}

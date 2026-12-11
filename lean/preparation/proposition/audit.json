@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero has one permutation, which is obtained by selecting the empty subsequence of any member. The entirely empty family satisfies closure.",
+      "clause": "pattern-closed-classes",
+      "conclusion": "The smaller permutation belongs to the slice of its own length, giving exactly the source's downset condition.",
+      "definitions": "An order embedding chooses the positions in increasing order, and the comparison equivalence makes the chosen values order-isomorphic to the smaller permutation.",
+      "dependencies": "The comparison uses the linear order on the finite position and value sets. The order embedding and the comparison equivalence express ordinary classical pattern containment.",
+      "hypotheses": "Closure applies when the larger permutation belongs to the given class and the smaller permutation is a pattern of it.",
+      "nonvacuity": "The full permutation class satisfies closure, and the decreasing class also does because every subsequence of a decreasing permutation is decreasing.",
+      "quantifiers": "For each class, closure ranges over all pairs of lengths and both permutations, and containment checks every pair of selected positions.",
+      "scope_and_credit": "Vatter defines pattern containment and permutation classes in the basic definitions on pages two and three of version two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty permutation satisfies the predicate because its position set is empty. At length one the sole permutation fixes its unique position.",
+      "clause": "derangements",
+      "conclusion": "Those two membership conditions pick out exactly the derangements in the slice used by Vatter's proportion.",
+      "definitions": "Membership in Mathlib's derangements set expresses that the image of each position differs from that position.",
+      "dependencies": "The target imports Mathlib's definition of derangements on finite positions and uses its membership proposition directly.",
+      "hypotheses": "To contribute to the numerator, the permutation must belong to the given class slice and satisfy the derangement predicate.",
+      "nonvacuity": "The unique reversal of length two is a derangement. The identity at positive length has a fixed point, so both outcomes of the predicate occur.",
+      "quantifiers": "For any length and any permutation of that length, the predicate tests the absence of a fixed point at every position.",
+      "scope_and_credit": "The definition by lack of fixed points appears in Section Four on pages thirteen and fourteen of Vatter's version two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonempty slice with no derangements has ratio zero, and a nonempty slice consisting only of derangements has ratio one.",
+      "clause": "length-slice-ratio",
+      "conclusion": "Real division gives the proportion of the class's length slice that consists of derangements, in the original numerator and denominator order.",
+      "definitions": "The numerator is the cardinality of the subtype of slice members which are derangements. The denominator is the cardinality of the whole slice.",
+      "dependencies": "The subtype in the numerator is nested inside the full slice subtype, and the result type forces both finite cardinalities into the reals before division.",
+      "hypotheses": "Every slice is finite because its ambient type is a permutation type on finitely many positions. The original quotient is defined when the slice is nonempty.",
+      "nonvacuity": "The decreasing class has a singleton slice at every length. Its even and odd slices realize the two endpoints of the proportion.",
+      "quantifiers": "The ratio is defined for each pattern-closed class and each natural length using the two finite sets belonging to that length.",
+      "scope_and_credit": "The two counted sets correspond to Vatter's basic definition of a length slice and his notation for derangements in the paragraph introducing Question Four point Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entirely empty class gives a constant zero sequence. In a nonempty class the empty permutation yields ratio one at length zero and has no effect on the limit.",
+      "clause": "empty-slice-convention",
+      "conclusion": "Finite classes have an eventual zero sequence. Infinite classes keep their ordinary ratio everywhere, so universal convergence is equivalent to convergence of the ordinary quotient for every infinite class.",
+      "definitions": "An empty slice has cardinality zero and an empty derangement subtype. Real division in Lean gives zero for that numerator and denominator.",
+      "dependencies": "This comparison uses finiteness of each permutation type, downward closure under subsequences, and the zero-denominator convention of Mathlib real division.",
+      "hypotheses": "An infinite class has arbitrarily large lengths because each slice is finite. Pattern closure then supplies a member at every prescribed length.",
+      "nonvacuity": "The decreasing class is infinite and each of its denominators is one, so the counterexample persists with the ordinary quotient.",
+      "quantifiers": "The convention applies to each length whose slice is empty, and every finite class has empty slices beyond its finite length support.",
+      "scope_and_credit": "The zero extension is stated in the frozen manuscript. Vatter's version four explicitly notes that the ordinary quotient is eventually undefined for finite classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite classes converge automatically under the zero convention, and indexing from length zero rather than positive length has no effect on convergence.",
+      "clause": "universal-convergence",
+      "conclusion": "The target is the affirmative answer to the version two question. One class with a nonconvergent ratio therefore proves the negation of the entire target.",
+      "definitions": "The function in the limit is the real ratio of that class's derangement count to its full slice count. The target uses convergence to the neighborhood filter of the limit.",
+      "dependencies": "The target uses the natural atTop filter and the real neighborhood filter. The upstream parity refutation addresses this same filter convergence for the decreasing class.",
+      "hypotheses": "The class carries the source's pattern closure. A class with bounded slice sizes qualifies, and the stated real division convention supplies the ratio on empty slices.",
+      "nonvacuity": "The even and odd subsequences of the decreasing class ratio have distinct limits, with both subsequences occurring at arbitrarily large lengths.",
+      "quantifiers": "The target quantifies over every pattern-closed class, then asserts a real limit that may depend on the class, along lengths tending to infinity.",
+      "scope_and_credit": "Vatter posed the universal question in version two and supplied its written refutation immediately before the classification question in version four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0f1dac41c67e0ce6c20de2879fac8186095fd89bcd1b974640fa6c9a4d54e9d3",
+  "repository": "lean4human/L4H-20261211-190232-0A64-VatterDerangementRatioConvergence",
+  "reviewer_operation": "site-review-dEfmHp3vF02veobzcHkAIXZjFUVDSxHSZe37AvbkGyE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses account for the pattern-closed domain and its length slices, the fixed-point-free predicate, the real cardinality quotient, the empty-slice convention, and the universal assertion of existence of a real limit. Together they cover the entire affirmative question posed by Vincent Vatter in version two and the definitions needed to interpret it. Finite classes have eventual zero ratios under the stated convention, and infinite classes use the ordinary quotient at every length. The version four decreasing-class argument gives a complete negative answer to this universal question.",
+  "source_digest": "c1d2aa73178203103905db543c06949e80dfba115ca9edd9610642dda764f574",
+  "target_id": "proposition"
+}
