@@ -24,6 +24,30 @@
           "value": "该问题考察每个置换类中，各长度层没有不动点的成员所占比例是否收敛。允许各长度层的大小有界。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty set of permutations has zero ratio at every length. A nonempty class includes the empty permutation under the Lean convention and has ratio one at length zero. Finite classes have eventual zero ratios, and the single initial index does not affect convergence.",
+        "correspondence": {
+          "conclusion": "For each permutation class the affirmative proposition asserts the existence of a real limit of the derangement proportion along the natural lengths tending to infinity.",
+          "correspondence": "The ratio counts the fixed-point-free members of the length slice and divides by the size of that slice in the real numbers. Downward closure makes every slice of an infinite class nonempty, while the zero convention gives every finite class an eventual zero sequence.",
+          "definitions": "A permutation class is a downset under pattern containment. A pattern is obtained by selecting increasing positions and retaining the relative order of their values. A derangement is a permutation with no fixed point.",
+          "hypotheses": "The source quantifies over all permutation classes, so the only structural requirement is pattern closure. The ordinary quotient uses a nonempty length slice. The supplied totalization assigns zero to empty slices.",
+          "reviewer": "site-review-dEfmHp3vF02veobzcHkAIXZjFUVDSxHSZe37AvbkGyE",
+          "scope": "The frozen target is the affirmative universal question in version two. The preceding paragraph in version four gives its refutation, and the ensuing version four question asks for a classification of the infinite classes with convergence.",
+          "source_statement": "The source is Vincent Vatter's question in Section Four on page sixteen of arXiv version two. It asks whether the proportion of derangements in the length slice converges for every permutation class."
+        },
+        "dependencies": "The target uses Mathlib's derangements predicate, finite subtype cardinality, real division and real filter convergence. The registered Trureturing disproof is separate evidence for the negative direction.",
+        "domains": "Natural numbers index all finite lengths. Each slice consists of permutations of a finite linearly ordered set of the given length. Cardinalities are interpreted in the real numbers for division and limits.",
+        "evidence": {
+          "audit_sha256": "8aa169b388ab70b754d73dec4cd598bd070103907a31a60f6505aa2e2bf8b107",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0f1dac41c67e0ce6c20de2879fac8186095fd89bcd1b974640fa6c9a4d54e9d3"
+        },
+        "nonvacuity": "The decreasing permutation class has one reversal in each slice, so it is infinite and gives strictly positive denominators even though its slice sizes are bounded.",
+        "preparer": "site-publication-ebf9419a1a4d7a87dc705899a8e25458a6ad38fa",
+        "reviewer": "site-review-dEfmHp3vF02veobzcHkAIXZjFUVDSxHSZe37AvbkGyE",
+        "source_sha256": "c1d2aa73178203103905db543c06949e80dfba115ca9edd9610642dda764f574",
+        "target_digest": "53d1198af018d41d58fb7c66a4a827644850af7e42a3d8ec8454a8f5450af30c"
+      },
       "source": {
         "authors": [
           "Vincent Vatter"
@@ -34,7 +58,7 @@
         "revision": "ebf9419a1a4d7a87dc705899a8e25458a6ad38fa",
         "sha256": "c1d2aa73178203103905db543c06949e80dfba115ca9edd9610642dda764f574"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "53d1198af018d41d58fb7c66a4a827644850af7e42a3d8ec8454a8f5450af30c"
     }
   }
