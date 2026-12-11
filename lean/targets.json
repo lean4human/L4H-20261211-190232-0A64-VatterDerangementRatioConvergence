@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190232-0A64-VatterDerangementRatioConvergence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a permutation class $C$, let $C_n$ be its set of permutations of length $n$ and $C_n^\\circ$ the subset of derangements. Does the ratio\n$$r_C(n)=\\frac{|C_n^\\circ|}{|C_n|}$$\nconverge as $n\\to\\infty$ for every permutation class $C$?",
+          "title": "Vatter’s question on convergence of derangement proportions",
+          "value": "The question asks whether the proportion of fixed-point-free members of each length slice converges for every permutation class. It allows classes whose slice sizes stay bounded."
+        },
+        "zh": {
+          "statement": "设 $C$ 为置换类，$C_n$ 为其中长度为 $n$ 的置换所成的集合，$C_n^\\circ$ 为其中的错排所成的子集。对每个置换类 $C$，比例\n$$r_C(n)=\\frac{|C_n^\\circ|}{|C_n|}$$\n是否都在 $n\\to\\infty$ 时收敛？",
+          "title": "Vatter 关于置换类错排比例是否收敛的问题",
+          "value": "该问题考察每个置换类中，各长度层没有不动点的成员所占比例是否收敛。允许各长度层的大小有界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vincent Vatter"
+        ],
+        "locator": "arXiv version two, Section Four, Question Four point Three, page sixteen.",
+        "path": "README.md",
+        "prior_credit": "Vincent Vatter posed the universal convergence question in version two and gave the decreasing-class counterexample in the paragraph preceding Question Four point Three of version four.",
+        "revision": "ebf9419a1a4d7a87dc705899a8e25458a6ad38fa",
+        "sha256": "c1d2aa73178203103905db543c06949e80dfba115ca9edd9610642dda764f574"
+      },
+      "state": "preparing",
+      "target_digest": "53d1198af018d41d58fb7c66a4a827644850af7e42a3d8ec8454a8f5450af30c"
+    }
+  }
 }
